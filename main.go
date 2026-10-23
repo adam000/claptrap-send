@@ -14,6 +14,21 @@ const usage = `claptrap-send
 
 Usage:
     claptrap-send --user=<user> --host=<host> --port=<port> --vhost=<vhost> --topic=<topic> --from=<from> --subject=<subject> --message=<message>
+	claptrap-send -h | --help
+
+Options:
+	-h --help       Show this screen.
+	--user=<user>     RabbitMQ username
+	--host=<host>     RabbitMQ host
+	--port=<port>     RabbitMQ port
+	--vhost=<vhost>   RabbitMQ vhost
+	--topic=<topic>   RabbitMQ topic
+	--from=<from>     Email address of the sender
+	--subject=<subject> Subject of the message
+	--message=<message> Message body
+
+Note:
+	This requires having the environment variable RABBITMQ_PASSWORD set to the RabbitMQ password.
 `
 
 const passwordEnvVarName = "RABBITMQ_PASSWORD"
@@ -28,6 +43,16 @@ func main() {
 	arguments, err := docopt.ParseDoc(usage)
 	if err != nil {
 		log.Fatalf("Failed to parse args: %v", err)
+	}
+
+	// Check for help flag
+	help, err := arguments.Bool("--help")
+	if err != nil {
+		log.Fatalf("Failed to get argument 'help': %v", err)
+	}
+	if help {
+		fmt.Println(usage)
+		return
 	}
 
 	password := os.Getenv(passwordEnvVarName)
