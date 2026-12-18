@@ -17,15 +17,15 @@ Usage:
 	claptrap-send -h | --help
 
 Options:
-	-h --help       Show this screen.
-	--user=<user>     RabbitMQ username
-	--host=<host>     RabbitMQ host
-	--port=<port>     RabbitMQ port
-	--vhost=<vhost>   RabbitMQ vhost
-	--topic=<topic>   RabbitMQ topic
-	--from=<from>     Email address of the sender
-	--subject=<subject> Subject of the message
-	--message=<message> Message body
+	-h --help            Show this screen.
+	--user=<user>        RabbitMQ username
+	--host=<host>        RabbitMQ host
+	--port=<port>        RabbitMQ port
+	--vhost=<vhost>      RabbitMQ vhost
+	--topic=<topic>      RabbitMQ topic
+	--from=<from>        Email address of the sender
+	--subject=<subject>  Subject of the message
+	--message=<message>  Message body
 
 Note:
 	This requires having the environment variable RABBITMQ_PASSWORD set to the RabbitMQ password.
